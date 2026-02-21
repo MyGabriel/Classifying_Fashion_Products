@@ -1,0 +1,18 @@
+Python 3.x
+
+TensorFlow
+
+NumPy
+
+Matplotlib
+
+Scikit-learn
+
+ImageIO (optional)
+
+To the Install dependencies:
+
+        pip install tensorflow numpy matplotlib scikit-learn imageio
+
+Alternatively, an anaconda envronment (Cconda evn) can be used example Jupyter Notebookor
+conda evn in PyCharm IDE (whuch was uesd for this project)
