@@ -1,3 +1,8 @@
+# FILE: detail_visualization.py
+
+#################################
+# 1. Importing Libraries
+#################################
 import os
 import imageio
 from imageio import imread
@@ -5,22 +10,29 @@ from tensorflow.keras.datasets import fashion_mnist
 import matplotlib.pyplot as plt
 import numpy as np
 
-
-# 1 Load the dataset from Keras
+################################
+# 2. Load the dataset from Keras
+################################
 (x_train, y_train), (x_test, y_test) = fashion_mnist.load_data()
 print("Dataset loaded!")
 print("Training images:", x_train.shape)
 print("Test images:", x_test.shape)
 
-# 2 Class names
+################################
+# 3. Labeling image classes
+################################
 class_names = ['T-shirt_top', 'Trouser', 'Pullover', 'Dress', 'Coat',
                'Sandal', 'Shirt', 'Sneaker', 'Bag', 'Ankle_boot']
 
-# 3 Base folder to save images
+################################
+# 4. Base folder to save images
+################################
 base_folder = "fashion_photos"
 os.makedirs(base_folder, exist_ok=True)
 
-# 4 Function to save images into class folders
+##############################################
+# 5. Function to save images into class folders
+##############################################
 def save_images(images, labels, subset_name="train", max_per_class=50):
     class_counts = {i: 0 for i in range(10)}  # track saved images per class
 
@@ -43,14 +55,17 @@ def save_images(images, labels, subset_name="train", max_per_class=50):
 
     print(f"{subset_name.capitalize()} images saved into class folders!")
 
-
-# Save training and test images
+####################################
+# 7. Save training and test images
+####################################
 save_images(x_train, y_train, subset_name="train", max_per_class=50)
 save_images(x_test, y_test, subset_name="test", max_per_class=20)
 
 print("All done! You can now browse the images manually in the 'fashion_photos' folder.")
 
-# Open 16 at once
+####################################
+# 8. Open 36 image samples at once
+####################################
 base_folder = "fashion_photos"
 
 # Gather all images from all class folders
@@ -82,8 +97,18 @@ for batch_idx in range(num_batches):
     plt.tight_layout()
     plt.show()
 
-    if end < num_images:
+    if end < num_images:            #  Flips to next 36 image samples or end with q
         user_input = input("Press Enter to see the next 16 images...")
         if user_input.lower() == 'q':
             print("Exiting...")
             break
+
+
+
+
+
+####################### THE END #######################
+# IU-International University of Applied Sciences
+# Course Code: DLBAIPCV01
+# Author: Gabriel Manu
+# Matriculation ID: 9212512

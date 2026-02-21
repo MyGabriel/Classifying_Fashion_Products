@@ -111,9 +111,9 @@ print(precision_recall_train)
 print("\nTest Precision & Recall (RF):")
 print(precision_recall_test)
 
-# ===============================
+#################################
 # 10. Class-wise Accuracy Table
-# ===============================
+#################################
 
 # Class-wise accuracy = diagonal / row sum
 train_class_acc = cm_train.diagonal() / cm_train.sum(axis=1)
